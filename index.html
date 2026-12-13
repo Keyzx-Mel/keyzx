@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <title>Inicio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075985">
+  <link rel="icon" href="recursos/logo.svg">
+  <meta name="description" content="Carta, pedidos y reservas por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="inicio" data-titulo="Inicio" class="bg-papel text-tinta">
+  <header id="cabecera"></header>
+
+  <main>
+    <!-- Portada -->
+    <section class="relative isolate overflow-hidden bg-linear-to-b from-rojo-oscuro to-rojo-profundo text-white">
+      <img data-imagen="portadaInicio" alt="" fetchpriority="high"
+        class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
+      <div data-imagen-capa="portadaInicio" class="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/55 to-black/75"></div>
+
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-28">
+        <div class="order-2 text-center md:order-1 md:text-left">
+          <p data-dato="etiqueta" class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-dorado-claro text-shadow-lg"></p>
+          <h1 data-dato="nombre" class="font-titulo text-5xl font-bold leading-tight text-shadow-lg md:text-6xl"></h1>
+          <p data-dato="lema" class="mx-auto mt-5 max-w-xl text-lg text-white text-shadow-lg md:mx-0"></p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+            <a href="carta.html" class="btn-oro">Ver la carta</a>
+            <a href="reservas.html" class="btn-linea">Reservar mesa</a>
+          </div>
+        </div>
+        <div class="order-1 flex justify-center md:order-2">
+          <img data-logo alt="Logo" class="aspect-square w-52 rounded-full object-cover shadow-2xl ring-4 ring-dorado md:w-80">
+        </div>
+      </div>
+
+  <!-- Franja de información -->
+      <div class="border-t border-white/20 bg-rojo-profundo/85 backdrop-blur-sm">
+        <div class="mx-auto grid max-w-6xl gap-3 px-4 py-4 text-center text-sm text-white/90 sm:grid-cols-3">
+          <p data-opcional><span data-dato="horarios"></span></p>
+          <p data-opcional><span data-dato="direccion"></span></p>
+          <p data-opcional><span data-telefonos></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destacados -->
+    <section class="px-4 py-16">
+      <div id="inicio-destacados" class="mx-auto grid max-w-6xl gap-10 md:grid-cols-3"></div>
+    </section>
+
+    <!-- La carta, como un índice de menú impreso -->
+    <section class="px-4 pb-16">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-center text-xs font-semibold uppercase tracking-[0.25em] text-titulo">La carta</p>
+        <h2 class="mt-2 text-center font-titulo text-4xl font-bold text-tinta">Nuestra carta</h2>
+        <div class="mx-auto mt-4 flex items-center justify-center gap-3 text-titulo" aria-hidden="true">
+          <span class="h-px w-12 bg-titulo/50"></span><span class="text-xs">◆</span><span class="h-px w-12 bg-titulo/50"></span>
+        </div>
+        <div id="inicio-categorias" class="mt-8 border-t border-borde"></div>
+        <div class="mt-8 text-center"><a href="carta.html" class="btn-oro">Ver la carta completa</a></div>
+      </div>
+    </section>
+
+    <!-- Quiénes somos (con foto opcional) -->
+    <section class="bg-rojo-oscuro px-4 text-white">
+      <div id="nosotros-caja" class="mx-auto grid items-center gap-10 py-16">
+        <div id="nosotros-foto" class="hidden">
+          <img alt="" class="aspect-[4/5] w-full rounded-2xl object-cover shadow-xl">
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-dorado">Nuestra casa</p>
+          <h2 id="nosotros-titulo" class="mt-2 font-titulo text-3xl font-bold text-white md:text-4xl"></h2>
+          <div id="nosotros-texto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamado a reservar -->
+    <section class="px-4 py-16 text-center">
+      <h2 class="font-titulo text-3xl font-bold text-titulo">¿Celebramos juntos?</h2>
+      <p class="mx-auto mt-2 max-w-xl text-suave">Reserva tu mesa en un minuto y te confirmamos por WhatsApp.</p>
+      <a href="reservas.html" class="btn-oro mt-6">Reservar mesa</a>
+    </section>
+  </main>
+
+  <footer id="pie"></footer>
+
+  <script src="js/configg.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

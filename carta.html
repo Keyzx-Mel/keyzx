@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <title>Carta</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075985">
+  <link rel="icon" href="recursos/logo.svg">
+  <meta name="description" content="Carta, pedidos y reservas por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="carta" data-titulo="Carta" class="bg-papel text-tinta">
+  <header id="cabecera"></header>
+
+  <main>
+    <section class="relative isolate overflow-hidden bg-rojo-oscuro px-4 py-12 text-center text-white md:py-16">
+      <img data-imagen="portadaCarta" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover object-center">
+      <div data-imagen-capa="portadaCarta" class="absolute inset-0 -z-10 bg-linear-to-b from-black/45 via-black/35 to-papel"></div>
+
+      <h1 class="font-titulo text-4xl font-bold text-dorado">Nuestra carta</h1>
+      <p class="mt-2 text-white/85">Elige tus platos, agrégalos al pedido y envíalo por WhatsApp.</p>
+      <div class="mx-auto mt-6 max-w-md">
+        <label for="buscador" class="sr-only">Buscar en la carta</label>
+        <input id="buscador" type="search" placeholder="Buscar un plato..." class="campo">
+      </div>
+    </section>
+
+    <!-- Categorías (se quedan fijas al bajar) -->
+    <nav aria-label="Categorías de la carta" class="sticky top-16 z-40 border-b border-borde bg-papel/95 backdrop-blur">
+      <div id="carta-chips" class="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2.5 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"></div>
+    </nav>
+
+    <div class="mx-auto max-w-4xl px-4 pb-28">
+      <div id="carta-contenido"></div>
+      <p id="sin-resultados" class="hidden py-16 text-center text-suave">No encontramos ese plato. Prueba con otra palabra.</p>
+    </div>
+  </main>
+
+  <footer id="pie"></footer>
+
+  <script src="js/configg.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/carta.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Dónde buscar clases (rutas relativas a este archivo) */
+@source "../*.html";
+@source "../js";
+
+/* ============================================================
+   TEMA — es lo único que cambia de un cliente a otro.
+   Keyzx: celeste cielo sobre fondo claro, con azul profundo en la cabecera
+   y el pie. Hay dos juegos de colores: CLARO (activo) y NOCTURNO. Para cambiar, comenta uno y descomenta el otro
+   (y el color-scheme de más abajo).
+
+   OJO: los comentarios CSS no se pueden anidar. Para desactivar un
+   juego de colores, encierra todas sus líneas en un solo comentario
+   (con barra-asterisco al inicio y asterisco-barra al final) y no
+   pongas otros comentarios dentro.
+
+   Nombres (se mantienen para no tocar el HTML):
+   - "rojo", "rojo-oscuro", "rojo-profundo" = color PRINCIPAL de la marca (aquí, azules profundos)
+   - "dorado" = color de ACENTO para botones y detalles (aquí, celeste)
+   - "titulo" = color de títulos y precios sobre el fondo de la página
+   ============================================================ */
+@theme {
+    /* Colores de marca (iguales en los dos temas) */
+    --color-rojo: #0369a1;
+    --color-rojo-oscuro: #075985;     /* cabecera, pie y portada */
+    --color-rojo-profundo: #0c4a6e;   /* final de los degradados y texto sobre celeste */
+    --color-dorado: #7dd3fc;          /* celeste */
+    --color-dorado-claro: #bae6fd;
+
+    /* TEMA CLARO (aire y cielo) — activo */
+    --color-papel: #f0f9ff;           /* fondo de la página */
+    --color-superficie: #ffffff;      /* tarjetas, formularios, campos */
+    --color-borde: #bae6fd;           /* líneas y bordes */
+    --color-tinta: #0c2233;           /* texto principal */
+    --color-suave: #476072;           /* texto secundario */
+    --color-titulo: #0369a1;          /* títulos y precios */
+
+    /* TEMA NOCTURNO (azul noche) — para activarlo, comenta el bloque claro de arriba y quita los comentarios de este
+    --color-papel: #0b1b29;
+    --color-superficie: #12283a;
+    --color-borde: #23455f;
+    --color-tinta: #e6f3fb;
+    --color-suave: #9db8cb;
+    --color-titulo: #7dd3fc;
+    */
+
+    --font-titulo: "Playfair Display", serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+    /* Hace que el selector de fecha, las barras de scroll y los campos se vean
+       claros. Cambia a "dark" si usas el tema nocturno. */
+    html { color-scheme: light; }
+
+    /* Grano sutil que recuerda a la pizarra. Es gris medio, así que sirve igual en tema claro y nocturno */
+    body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Foco visible para quien navega con teclado */
+    :focus-visible { outline: 2px solid var(--color-titulo); outline-offset: 2px; }
+
+    ::selection { background: var(--color-dorado); color: var(--color-rojo-profundo); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto !important; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+}
+
+/* Estilos que se repiten (así el HTML queda más corto) */
+@layer components {
+    .campo {
+        @apply w-full rounded-lg border border-borde bg-superficie px-3.5 py-2.5 text-sm text-tinta
+               focus:border-titulo focus:outline-none focus:ring-2 focus:ring-titulo/25
+               disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .etiqueta-campo {
+        @apply mb-1.5 block text-sm font-semibold text-tinta;
+    }
+    .btn-oro {
+        @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-dorado px-7 py-3 font-semibold text-rojo-profundo transition hover:bg-dorado-claro;
+    }
+    .btn-linea {
+        @apply inline-flex cursor-pointer items-center justify-center rounded-lg border-2 border-dorado px-7 py-3 font-semibold text-white transition hover:bg-white/10;
+    }
+    .btn-verde {
+        @apply inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-[#15803d] px-4 py-3 font-semibold text-white transition hover:bg-[#166534] disabled:cursor-not-allowed disabled:opacity-50;
+    }
+}
